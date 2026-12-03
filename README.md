@@ -36,6 +36,15 @@ iteration. A managed rank already executing a later iteration counts as having
 completed the target, so pipeline overlap is preserved while an imbalanced TP
 rank can no longer be hidden by faster boundary ranks.
 
+## LLMServingSim PIM channel queues
+
+LLMServingSim's remote memory has one device per node, each with
+`pim-channels` PIM channels. The analytical memory backend keeps one FIFO queue
+per (device, channel) pair, so PIM requests on different nodes never share a
+queue. A request for a device or channel the configuration does not have stops
+the simulation with an error. The backend's
+`extern/memory_backend/analytical/tests/run_tests.sh` tests the queues.
+
 ## Logical collective links
 
 The congestion-unaware analytical frontend accepts an optional
